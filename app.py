@@ -1,4 +1,4 @@
-
+import re
 from flask import Flask, render_template, request, redirect, url_for, flash
 from database import db
 from models import Comprador, Endereco
@@ -10,6 +10,10 @@ app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///compradores.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 db.init_app(app)
+
+
+def validar_cep(cep):
+    return re.fullmatch(r"\d{5}-?\d{3}", cep) is not None
 
 
 @app.route("/")
@@ -50,6 +54,9 @@ def cadastrar_comprador():
 
     if not all([nome, logradouro, numero, bairro, cidade, estado, cep]):
         flash("Preencha todos os campos obrigatórios.", "erro")
+        return redirect(url_for("inicio"))
+    if not validar_cep(cep):
+        flash("Informe um CEP válido com 8 números.", "erro")
         return redirect(url_for("inicio"))
 
     if len(estado) != 2:
@@ -115,6 +122,10 @@ def editar_comprador(id):
         elif len(estado) != 2:
             flash("Informe a sigla do estado com duas letras.", "erro")
 
+        elif not validar_cep(cep):
+            flash("Informe um CEP válido com 8 números.", "erro")
+            
+        
         else:
             try:
                 comprador.nome = nome
