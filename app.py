@@ -16,6 +16,10 @@ def validar_cep(cep):
     return re.fullmatch(r"\d{5}-?\d{3}", cep) is not None
 
 
+def validar_estado(estado):
+    return re.fullmatch(r"[A-Z]{2}", estado) is not None
+
+
 @app.route("/")
 def inicio():
 
@@ -59,8 +63,8 @@ def cadastrar_comprador():
         flash("Informe um CEP válido com 8 números.", "erro")
         return redirect(url_for("inicio"))
 
-    if len(estado) != 2:
-        flash("Informe a sigla do estado com duas letras.", "erro")
+    if not validar_estado(estado):
+        flash("Informe uma sigla de estado válida com duas letras.", "erro")
         return redirect(url_for("inicio"))
 
     try:
@@ -124,8 +128,7 @@ def editar_comprador(id):
 
         elif not validar_cep(cep):
             flash("Informe um CEP válido com 8 números.", "erro")
-            
-        
+
         else:
             try:
                 comprador.nome = nome
