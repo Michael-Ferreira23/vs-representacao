@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VS Representação Comercial</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>VS</h2>
+            <p>REPRESENTAÇÃO</p>
+        </div>
+
+        <nav>
+            <a href="/" class="active">Painel Principal</a>
+            <a href="#cadastro">Cadastrar Comprador</a>
+            <a href="#compradores">Compradores</a>
+            <a href="#enderecos">Endereços</a>
+            <span>Configurações</span>
+        </nav>
+
+        <div class="sidebar-footer">
+            Sistema de Gestão
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <span>VS REPRESENTAÇÃO COMERCIAL LTDA.</span>
+            <span class="user">Acesso administrativo</span>
+        </header>
+
+        <section class="welcome">
+            <h1>Painel Principal</h1>
+            <p>
+                Bem-vindo ao sistema de cadastro e controle
+                de endereços de compradores.
+            </p>
+        </section>
+
+        {% with mensagens = get_flashed_messages(with_categories=true) %}
+            {% if mensagens %}
+                {% for categoria, mensagem in mensagens %}
+                    <div class="mensagem {{ categoria }}">
+                        {{ mensagem }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <section class="cards">
+
+            <div class="card">
+                <h3>Compradores</h3>
+                <p>{{ compradores|length }} cadastrados</p>
+            </div>
+
+            <div class="card">
+                <h3>Endereços</h3>
+                <p>Endereços registrados no sistema.</p>
+            </div>
+
+            <div class="card">
+                <h3>Localização</h3>
+                <p>Consulta de cidades e regiões atendidas.</p>
+            </div>
+
+        </section>
+
+        <section class="content-box" id="cadastro">
+
+            <h2>Cadastro de Compradores</h2>
+
+            <p>Preencha os dados para cadastrar um novo comprador.</p>
+
+            <form action="{{ url_for('cadastrar_comprador') }}"
+                  method="POST">
+
+                <div class="form-group">
+                    <label>Nome do comprador *</label>
+                    <input type="text" name="nome" maxlength="150" required>
+                </div>
+
+                <h3>Endereço</h3>
+
+                <div class="form-group">
+                    <label>Logradouro *</label>
+                    <input type="text" name="logradouro" maxlength="150" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Número *</label>
+                    <input type="text" name="numero" maxlength="20" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Bairro *</label>
+                    <input type="text" name="bairro" maxlength="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Cidade *</label>
+                    <input type="text" name="cidade" maxlength="100" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Estado (UF) *</label>
+                    <input type="text" name="estado" maxlength="2"
+                           minlength="2" required>
+                </div>
+
+                <div class="form-group">
+                    <label>CEP *</label>
+                    <input type="text" name="cep" maxlength="9" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Complemento</label>
+                    <input type="text" name="complemento" maxlength="150">
+                </div>
+
+                <button type="submit">Salvar cadastro</button>
+
+            </form>
+
+        </section>
+
+        <section class="content-box" id="compradores">
+
+    <h2>Compradores cadastrados</h2>
+
+    <form action="{{ url_for('inicio') }}" method="GET">
+
+        <div class="form-group">
+            <label>Pesquisar comprador ou cidade</label>
+
+            <input
+                type="text"
+                name="busca"
+                placeholder="Digite um nome ou cidade..."
+                value="{{ busca }}"
+            >
+        </div>
+
+        <button type="submit">Pesquisar</button>
+
+        <a href="{{ url_for('inicio') }}">Limpar pesquisa</a>
+
+    </form>
+
+    <hr>
+
+    {% if busca %}
+        <p>Resultado da pesquisa: {{ compradores|length }} comprador(es).</p>
+    {% endif %} 
+
+            {% if compradores %}
+
+                {% for comprador in compradores %}
+
+                    <div class="comprador-item">
+
+                        <h3>{{ comprador.nome }}</h3>
+                        
+                        <a href="{{ url_for('editar_comprador', id=comprador.id) }}">
+    Editar
+    <form action="{{ url_for('excluir_comprador', id=comprador.id) }}"
+      method="POST"
+      onsubmit="return confirm('Tem certeza que deseja excluir este comprador?');">
+
+    <button type="submit">Excluir</button>
+
+</form>
+</a>
+
+                        {% for endereco in comprador.enderecos %}
+
+                            <div id="enderecos">
+                                <p>
+                                    <strong>Endereço:</strong>
+                                    {{ endereco.logradouro }},
+                                    {{ endereco.numero }}
+                                </p>
+
+                                <p>
+                                    <strong>Bairro:</strong>
+                                    {{ endereco.bairro }}
+                                </p>
+
+                                <p>
+                                    <strong>Cidade:</strong>
+                                    {{ endereco.cidade }} - {{ endereco.estado }}
+                                </p>
+
+                                <p>
+                                    <strong>CEP:</strong>
+                                    {{ endereco.cep }}
+                                </p>
+
+                                {% if endereco.complemento %}
+                                    <p>
+                                        <strong>Complemento:</strong>
+                                        {{ endereco.complemento }}
+                                    </p>
+                                {% endif %}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty-state">
+                    <h3>Nenhum comprador cadastrado</h3>
+                    <p>
+                        Os compradores aparecerão aqui após o cadastro.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
