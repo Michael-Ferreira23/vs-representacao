@@ -37,3 +37,9 @@ Sistema MVP desenvolvido para auxiliar no cadastro e gerenciamento de compradore
 ## Objetivo
 
 Desenvolver uma aplicação simples para organizar e gerenciar informações de compradores.
+
+## Histórico de desenvolvimento
+
+O projeto utiliza Git e GitHub para controle de versão, com commits organizados por tipo de alteração, como funcionalidades, documentação e testes.
+
+As alterações são organizadas em branches e podem ser integradas à branch principal por meio de Pull Requests.

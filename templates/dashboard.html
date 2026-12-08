@@ -38,10 +38,20 @@
 
     <main class="main-content">
 
-        <header class="topbar">
-            <span>VS REPRESENTAÇÃO COMERCIAL LTDA.</span>
-            <span class="user">Acesso administrativo</span>
-        </header>
+        <<header class="topbar">
+    <span>VS REPRESENTAÇÃO COMERCIAL LTDA.</span>
+
+    <div>
+        <span class="user">Acesso administrativo</span>
+
+        <button
+            type="button"
+            id="botao-contraste"
+            aria-pressed="false">
+            Alto contraste
+        </button>
+    </div>
+</header>
 
         <section class="welcome">
             <h1>Painel Principal</h1>
@@ -240,6 +250,26 @@
     </main>
 
 </div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const botaoContraste = document.getElementById("botao-contraste");
+
+        botaoContraste.addEventListener("click", function () {
+
+            const ativado = document.body.classList.toggle("alto-contraste");
+
+            botaoContraste.setAttribute("aria-pressed", ativado);
+
+            botaoContraste.textContent = ativado
+                ? "Desativar alto contraste"
+                : "Ativar alto contraste";
+
+        });
+
+    });
+</script>
 
 </body>
 </html>
