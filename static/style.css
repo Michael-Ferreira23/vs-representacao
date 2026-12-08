@@ -194,3 +194,62 @@ nav .active {
     color: #0f5132;
     border: 1px solid #badbcc;
 }
+/* Modo de alto contraste */
+body.alto-contraste {
+    background: #000000 !important;
+    color: #ffffff !important;
+}
+
+body.alto-contraste .sidebar,
+body.alto-contraste .topbar,
+body.alto-contraste .card,
+body.alto-contraste .content-box,
+body.alto-contraste .comprador-item,
+body.alto-contraste .empty-state {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffff00 !important;
+}
+
+body.alto-contraste h1,
+body.alto-contraste h2,
+body.alto-contraste h3,
+body.alto-contraste p,
+body.alto-contraste span,
+body.alto-contraste label,
+body.alto-contraste strong,
+body.alto-contraste .user {
+    color: #ffffff !important;
+}
+
+body.alto-contraste a {
+    color: #ffff00 !important;
+}
+
+body.alto-contraste input {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffff00 !important;
+}
+
+body.alto-contraste button {
+    background: #000000 !important;
+    color: #ffff00 !important;
+    border: 2px solid #ffff00 !important;
+    font-weight: bold;
+    padding: 10px 16px;
+    border-radius: 5px;
+}
+
+body.alto-contraste button:hover {
+    background: #ffff00 !important;
+    color: #000000 !important;
+}
+
+
+body.alto-contraste input:focus,
+body.alto-contraste button:focus,
+body.alto-contraste a:focus {
+    outline: 3px solid #00ffff !important;
+    outline-offset: 3px;
+}
